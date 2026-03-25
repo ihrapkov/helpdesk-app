@@ -1,16 +1,102 @@
-# React + Vite
+# Helpdesk App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение для управления заявками службы технической поддержки (Helpdesk).
 
-Currently, two official plugins are available:
+## 📋 Описание
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Приложение позволяет обрабатывать входящие заявки от сотрудников организации, отслеживать их статус и распределять задачи между специалистами.
 
-## React Compiler
+## 🛠 Технологии
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** — библиотека для создания пользовательского интерфейса
+- **React Router DOM 7** — навигация и роутинг
+- **Vite 7** — сборка и разработка
+- **Context API** — управление состоянием приложения
 
-## Expanding the ESLint configuration
+## 🚀 Возможности
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Авторизация** — защита маршрутов, проверка аутентификации
+- **Просмотр заявок** — список всех задач с фильтрацией по статусу
+- **Детали заявки** — подробная информация по каждой задаче
+- **Поиск** — поиск заявок по ключевым словам
+- **Сортировка** — упорядочивание задач по различным критериям
+- **Статусы заявок**:
+  - 🟢 Новая
+  - 🔵 В работе
+  - 🟠 Открытая
+  - ⚪ Удержание
+
+## 📁 Структура проекта
+
+```
+src/
+├── components/          # UI-компоненты
+│   ├── LoginPage/       # Страница авторизации
+│   ├── Navbar/          # Навигационная панель
+│   ├── Page/Home/       # Главная страница
+│   ├── TaskPage/        # Страница заявки
+│   ├── SearchPanel/     # Панель поиска
+│   ├── Specialist/      # Компонент специалиста
+│   ├── TaskSort/        # Сортировка задач
+│   ├── TaskList/        # Список задач
+│   ├── PrivateRoute/    # Защищённый маршрут
+│   └── Logo.jsx         # Логотип
+├── context/             # Context API
+│   ├── AuthContext.jsx  # Аутентификация
+│   ├── SearchContext.jsx # Поиск
+│   ├── TaskContext.jsx  # Управление задачами
+│   └── FilterContext.jsx # Фильтрация
+├── data/                # Данные (моки)
+├── App.jsx              # Корневой компонент
+├── main.jsx             # Точка входа
+└── main.css             # Глобальные стили
+```
+
+## ⚙️ Установка и запуск
+
+### Требования
+
+- Node.js >= 18
+- npm >= 9
+
+### Шаги
+
+1. Установите зависимости:
+   ```bash
+   npm install
+   ```
+
+2. Запустите режим разработки:
+   ```bash
+   npm run dev
+   ```
+
+3. Откройте браузер по адресу: `http://localhost:5173`
+
+## 📜 Доступные команды
+
+| Команда | Описание |
+|---------|----------|
+| `npm run dev` | Запуск сервера разработки |
+| `npm run build` | Сборка для продакшена |
+| `npm run preview` | Предпросмотр продакшен-сборки |
+| `npm run lint` | Проверка кода через ESLint |
+
+## 🏗️ Архитектура
+
+Приложение использует **Context API** для глобального управления состоянием:
+
+- **AuthProvider** — управление состоянием аутентификации
+- **TaskProvider** — хранение и управление списком заявок
+- **SearchProvider** — состояние поиска
+- **FilterProvider** — фильтры и сортировка
+
+**Роутинг:**
+- `/login` — страница входа
+- `/` — главная страница со списком заявок
+- `/task/:taskNumber` — страница конкретной заявки
+- `*` — редирект на главную
+
+## 📝 Примечание
+
+В текущей версии используются моковые данные из файла `data.js`. Для полноценной работы необходимо подключить бэкенд API.
