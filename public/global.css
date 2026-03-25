@@ -1,0 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --accent-color: #7d53e3;
+  --new-tiket-color: orangered;
+  --open--tiket-color: blue;
+  --appendet-tiket-color: green;
+  --border-radius: 15px;
+}
